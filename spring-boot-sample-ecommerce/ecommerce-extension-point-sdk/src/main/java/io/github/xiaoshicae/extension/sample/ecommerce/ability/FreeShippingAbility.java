@@ -18,7 +18,8 @@ public class FreeShippingAbility implements Matcher<OrderMatchParam>, FreightCal
     public static final String CODE = "ability.free-shipping";
 
     private static final BigDecimal FREE_SHIPPING_THRESHOLD = new BigDecimal("500");
-    private static final Set<String> REMOTE_PROVINCES = Set.of("新疆", "西藏", "内蒙古", "青海", "宁夏");
+    private static final Set<String> REMOTE_PROVINCES = Set.of(
+            "新疆维吾尔自治区", "西藏自治区", "内蒙古自治区", "青海省", "宁夏回族自治区");
 
     @Override
     public boolean match(OrderMatchParam param) {

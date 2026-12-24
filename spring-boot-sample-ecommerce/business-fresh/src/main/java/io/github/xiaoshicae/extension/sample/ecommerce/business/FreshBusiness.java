@@ -41,6 +41,9 @@ public class FreshBusiness implements Matcher<OrderMatchParam>, OrderValidateExt
         if (orderAmount == null || orderAmount.compareTo(BigDecimal.ZERO) <= 0) {
             return "订单金额不能小于等于0";
         }
+        if (itemCount <= 0) {
+            return "订单商品不能为空";
+        }
         // 生鲜商品不能超过50件（保鲜限制）
         if (itemCount > MAX_ITEM_COUNT) {
             return "生鲜商品单次购买不能超过" + MAX_ITEM_COUNT + "件";

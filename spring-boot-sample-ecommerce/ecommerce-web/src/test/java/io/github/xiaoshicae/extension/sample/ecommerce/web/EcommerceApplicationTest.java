@@ -40,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * | bizCode=retail                                     | 标准零售 | 七天无理由      | 基础运费 ¥8、无优惠、7天退货    |
  * | bizCode=retail&memberLevel=VIP                     | 标准零售 | VIP券+七天无理由 | 促销减免 ¥20                |
  * | bizCode=retail&memberLevel=VIP&amount=699          | 标准零售 | VIP券+包邮      | 满500: 减 ¥50 且包邮         |
- * | bizCode=retail&amount=699&province=新疆             | 标准零售 | 七天无理由      | 偏远地区不包邮，运费 ¥8        |
+ * | bizCode=retail&amount=699&province=新疆维吾尔自治区 | 标准零售 | 七天无理由      | 偏远地区不包邮，运费 ¥8        |
  * | bizCode=retail&memberLevel=SVIP                    | 标准零售 | VIP券+包邮      | SVIP 无门槛包邮              |
  * | bizCode=retail&categories=custom                   | 标准零售 | 无             | 定制商品不支持无理由退货        |
  * | bizCode=fresh&categories=fresh                     | 生鲜电商 | 无             | 冷链运费 ¥21、2小时退货        |
@@ -124,7 +124,7 @@ public class EcommerceApplicationTest {
      */
     @Test
     public void testRetailRemoteProvinceNoFreeShipping() throws Exception {
-        checkout("?bizCode=retail&amount=699&province=新疆", "运费: +¥8.00");
+        checkout("?bizCode=retail&amount=699&province=新疆维吾尔自治区", "运费: +¥8.00");
     }
 
     /**
@@ -302,5 +302,15 @@ public class EcommerceApplicationTest {
         BigDecimal freight = context.callWith(param,
                 () -> context.first(FreightCalcExtension.class).calcFreight(param.getShippingProvince(), param.getItemCount()));
         assertEquals(0, new BigDecimal("21").compareTo(freight));
+    }
+
+    /**
+     * 件数为 0: 每个业务都应拒绝
+     */
+    @Test
+    public void testEmptyOrderRejectedByEveryBusiness() throws Exception {
+        for (String bizCode : new String[]{"retail", "fresh", "digital"}) {
+            checkout("?bizCode=" + bizCode + "&itemCount=0", "订单校验失败: 订单商品不能为空");
+        }
     }
 }

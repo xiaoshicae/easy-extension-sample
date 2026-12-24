@@ -40,6 +40,9 @@ public class DigitalBusiness implements Matcher<OrderMatchParam>, OrderValidateE
         if (orderAmount == null || orderAmount.compareTo(BigDecimal.ZERO) <= 0) {
             return "订单金额不能小于等于0";
         }
+        if (itemCount <= 0) {
+            return "订单商品不能为空";
+        }
         // 数码商品限购，防止黄牛
         if (itemCount > MAX_ITEM_COUNT) {
             return "数码商品单次购买不能超过" + MAX_ITEM_COUNT + "件";

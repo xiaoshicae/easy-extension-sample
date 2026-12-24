@@ -81,9 +81,9 @@ public class OrderController {
     /**
      * 完整下单流程
      * 请求参数既用于构造匹配参数(决定命中哪个业务、哪些能力)，也作为扩展点的入参
-     * GET /api/order/checkout?bizCode=retail&memberLevel=VIP
-     * GET /api/order/checkout?bizCode=fresh&categories=fresh&urgent=true
-     * GET /api/order/checkout?bizCode=digital&categories=digital&amount=6999&needInvoice=true&invoiceTarget=company
+     * POST /api/order/checkout?bizCode=retail&memberLevel=VIP
+     * POST /api/order/checkout?bizCode=fresh&categories=fresh&urgent=true
+     * POST /api/order/checkout?bizCode=digital&categories=digital&amount=6999&needInvoice=true&invoiceTarget=company
      */
     @PostMapping("/checkout")
     public String checkout(
