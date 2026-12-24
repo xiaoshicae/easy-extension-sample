@@ -188,6 +188,15 @@ curl "http://127.0.0.1:8080/api/process?name=biz-a::ability-x"
 |:----------------------------------:|:-----------------------------------------:|
 | ![扩展点管理](/doc/admin-extension.png) | ![冲突检测](/doc/admin-business-conflict.png) |
 
+## IDE 插件
+
+IntelliJ IDEA 插件 [Easy Extension](https://plugins.jetbrains.com/plugin/34908)（IDEA 2025.1 及以上）在扩展点、能力、业务和 `@ExtensionInject` 字段旁显示导航图标。
+点击图标，就能看到各业务按什么顺序选用实现：先是挂载的能力和业务自身，最后是默认实现。
+
+<img src="/doc/plugin.png" alt="IDE 插件: 按业务列出扩展点的实现" width="620">
+
+在 IDEA 的 `Settings → Plugins → Marketplace` 中搜索 `Easy Extension` 即可安装。
+
 ## 技术栈
 
 | 组件             | 版本    |
