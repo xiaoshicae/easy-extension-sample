@@ -6,6 +6,8 @@ easy-extension:
   # @Async / applicationTaskExecutor 的任务沿用提交者的业务绑定(4.1)，见 OrderNotifyService
   async-propagation: true
   admin:
+    # 后台会展示源码，5.2.0 起默认关闭；示例没有配置认证，生产环境请配置 auth.basic
+    enable: true
     docUrl: "https://github.com/xiaoshicae/easy-extension"
     path: /easy-extension-admin
     extension-point-order:

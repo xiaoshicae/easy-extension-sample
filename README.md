@@ -173,14 +173,20 @@ curl "http://127.0.0.1:8080/api/process?name=biz-a::ability-x"
 
 - 本地访问地址: `http://127.0.0.1:8080/easy-extension-admin`
 
-引入依赖即可启用：
+后台会展示源码，5.2.0 起默认关闭。引入依赖并打开开关后可用(`spring-boot-sample-ecommerce` 已配置)：
+
+```yaml
+easy-extension:
+  admin:
+    enable: true
+```
 
 ```xml
 
 <dependency>
     <groupId>io.github.xiaoshicae</groupId>
     <artifactId>easy-extension-admin-spring-boot-starter</artifactId>
-    <version>5.1.0</version>
+    <version>5.2.0</version>
 </dependency>
 ```
 
@@ -201,7 +207,7 @@ IntelliJ IDEA 插件 [Easy Extension](https://plugins.jetbrains.com/plugin/34908
 
 | 组件             | 版本    |
 |----------------|-------|
-| Easy Extension | 5.1.0 |
+| Easy Extension | 5.2.0 |
 | Spring Boot    | 4.0.5 |
 | Java           | 21    |
 
@@ -216,3 +222,5 @@ IntelliJ IDEA 插件 [Easy Extension](https://plugins.jetbrains.com/plugin/34908
 ## License
 
 本项目遵循 [Easy Extension](https://github.com/xiaoshicae/easy-extension) 主项目的开源协议。
+
+<sub>README.md · 对应 easy-extension 5.2.0 · 2026 年 12 月</sub>
