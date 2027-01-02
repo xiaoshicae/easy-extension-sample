@@ -1,0 +1,13 @@
+easy-extension:
+  # 收银台页面靠请求头识别业务，由框架自动绑定；订单接口查出订单后自己绑定，不在这里配置
+  session-include-path-patterns: [/storefront/**]
+
+order:
+  close-job:
+    interval: 60s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics

@@ -1,0 +1,9 @@
+# 只在需要的环境启用管理后台: --spring.profiles.active=ops
+# 后台会展示源码，所以要配认证。没有设置环境变量 ADMIN_PASSWORD 时，应用启动失败
+easy-extension:
+  admin:
+    enable: true
+    auth:
+      basic:
+        username: ops
+        password: ${ADMIN_PASSWORD}
