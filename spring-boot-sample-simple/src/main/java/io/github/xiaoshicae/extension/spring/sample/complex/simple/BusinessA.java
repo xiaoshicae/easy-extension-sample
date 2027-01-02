@@ -8,7 +8,7 @@ import io.github.xiaoshicae.extension.core.interfaces.Matcher;
  * <br>需要@Business注解，以便包扫描能识别到；code表示业务的唯一id；abilities表示业务挂载的能力(能力类)
  * <br>abilities的数组顺序即优先级；未列出Self.class时，业务自身优先
  */
-@Business(code = "xxx.biz.a", abilities = AbilityX.class)
+@Business(code = "app.business.a", abilities = AbilityX.class)
 public class BusinessA implements Matcher<MyParam>, Ext1 {
 
     /**

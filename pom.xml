@@ -18,14 +18,14 @@
     <modules>
         <module>none-spring-boot-sample</module>
         <module>spring-boot-sample-simple</module>
+        <module>spring-boot-sample-order</module>
         <module>spring-boot-sample-ecommerce</module>
     </modules>
 
     <properties>
         <easy-extension-version>5.3.0</easy-extension-version>
-        <easy-extension-sample-version>1.0.1-SNAPSHOT</easy-extension-sample-version>
 
-        <!-- easy-extension 4.0 需要 JDK 21；spring-boot-starter-parent 据此设置 maven.compiler.release -->
+        <!-- easy-extension 需要 JDK 21；spring-boot-starter-parent 据此设置 maven.compiler.release -->
         <java.version>21</java.version>
     </properties>
 
@@ -47,45 +47,6 @@
                 <groupId>io.github.xiaoshicae</groupId>
                 <artifactId>easy-extension-admin-spring-boot-starter</artifactId>
                 <version>${easy-extension-version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.github.xiaoshicae</groupId>
-                <artifactId>extension-point-sdk</artifactId>
-                <version>${easy-extension-sample-version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.github.xiaoshicae</groupId>
-                <artifactId>business-trip</artifactId>
-                <version>${easy-extension-sample-version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.github.xiaoshicae</groupId>
-                <artifactId>business-film</artifactId>
-                <version>${easy-extension-sample-version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.github.xiaoshicae</groupId>
-                <artifactId>extension-point-sdk</artifactId>
-                <classifier>sources</classifier>
-                <version>${easy-extension-sample-version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.github.xiaoshicae</groupId>
-                <artifactId>business-trip</artifactId>
-                <classifier>sources</classifier>
-                <version>${easy-extension-sample-version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.github.xiaoshicae</groupId>
-                <artifactId>business-film</artifactId>
-                <classifier>sources</classifier>
-                <version>${easy-extension-sample-version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

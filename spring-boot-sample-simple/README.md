@@ -5,7 +5,7 @@ SpringBoot简单场景
 ## 一、其它场景demo
 
 * SpringBoot电商完整场景(能力叠加，优先级等)，请参考[spring-boot-sample-ecommerce](../spring-boot-sample-ecommerce/)
-* 简单场景的非Spring-oot项目接入(需要自己注册业务和能力)
+* 简单场景的非SpringBoot项目接入(需要自己注册业务和能力)
   ，请参考[none-spring-boot-sample](../none-spring-boot-sample/README.md)
 * 框架设计及详细使用文档请参考: [wiki](https://github.com/xiaoshicae/easy-extension/wiki)
 
@@ -141,7 +141,7 @@ SpringBoot简单场景
    * 业务挂载了能力，即继承了能力的扩展点实现
    * abilities的数组顺序即优先级；未列出Self.class时，业务自身优先
    */
-  @Business(code = "xxx.biz.a", abilities = AbilityX.class)
+  @Business(code = "app.business.a", abilities = AbilityX.class)
   public class BusinessA implements Matcher<MyParam>, Ext1 {
   
       /**
@@ -168,7 +168,7 @@ SpringBoot简单场景
   /**
    * 业务B
    * 实现了扩展点1和扩展点3
-   * 需要@Business注解，以便包扫描能识别到；code表示能力的唯一id
+   * 需要@Business注解，以便包扫描能识别到；code表示业务的唯一id
    * 业务B没有挂载任何能力
    */
   @Business(code = "app.business.b")
@@ -207,7 +207,7 @@ SpringBoot简单场景
   /**
    * 业务C
    * 需要@Business注解，以便包扫描能识别到
-   * 业务C没有挂载任何能力，也没有实现任何扩展点，因此所哟扩展点均用系统默认实现
+   * 业务C没有挂载任何能力，也没有实现任何扩展点，因此所有扩展点均用系统默认实现
    */
   @Business(code = "app.business.c")
   public class BusinessC implements Matcher<MyParam> {

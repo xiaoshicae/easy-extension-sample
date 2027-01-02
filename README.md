@@ -3,7 +3,7 @@
 [Easy Extension](https://github.com/xiaoshicae/easy-extension) 是一个轻量级的 Java 业务扩展点框架，通过**扩展点 + 能力 +
 业务**的架构模式，优雅地解决多业务场景下的逻辑复用与隔离问题。
 
-本仓库提供了从简单到复杂的完整使用样例，帮助你快速上手框架。
+本仓库提供了从简单到复杂的使用样例，也是框架的端到端测试。
 
 ## 核心概念
 
@@ -22,16 +22,18 @@
 
 ## 样例一览
 
-本仓库包含 3 个由浅入深的示例项目：
+本仓库包含 4 个示例项目：
 
 ```
 easy-extension-sample/
 ├── spring-boot-sample-simple        # 入门示例：3个扩展点 + 1个能力 + 3个业务
-├── spring-boot-sample-ecommerce/    # 完整电商示例：10个扩展点 + 5个能力 + 3个业务
+├── spring-boot-sample-order         # 订单流程示例：接口、消息、定时任务、线程池、事务、监控
+├── spring-boot-sample-ecommerce/    # 多模块电商示例：10个扩展点 + 5个能力 + 4个业务
 │   ├── ecommerce-extension-point-sdk#   电商扩展点SDK
 │   ├── business-retail              #   标准零售业务
 │   ├── business-fresh               #   生鲜电商业务
 │   ├── business-digital             #   数码3C业务
+│   ├── business-virtual-goods       #   虚拟商品业务（自带自动配置，加上依赖就接入）
 │   └── ecommerce-web                #   Web应用 + 完整测试用例
 └── none-spring-boot-sample          # 非SpringBoot接入示例（手动注册）
 ```
@@ -44,9 +46,18 @@ easy-extension-sample/
 - 1 个能力 `AbilityX`，3 个业务 `BusinessA` / `BusinessB` / `BusinessC`
 - 展示：默认兜底、能力挂载继承、`List<Extension>` 获取所有生效实现
 
-### 2. 电商完整场景 — [spring-boot-sample-ecommerce](/spring-boot-sample-ecommerce/)
+### 2. 订单流程 — [spring-boot-sample-order](/spring-boot-sample-order/README.md)
 
-覆盖完整电商下单流程的大型示例，适合作为实际项目参考。
+三个业务共用一套订单流程，从下单到发货、退款、超时关闭。实际项目里常见的接入方式，都可以在这里找到写法和对应的测试。
+
+- 覆盖：接口、消息、定时任务、线程池、事务、下游调用、监控、管理后台
+- 展示：按订单识别业务并把业务码写进订单、各个入口怎么绑定业务、业务和能力怎么写测试
+
+### 3. 电商多模块 — [spring-boot-sample-ecommerce](/spring-boot-sample-ecommerce/)
+
+扩展点、业务、应用分布在不同模块的示例，适合平台和多个业务方分开开发的项目。
+
+- **业务 jar 自己接入**：`business-virtual-goods` 的包名不在平台的扫描范围里，它自带自动配置，平台加上依赖就接入，也可以用 `business.virtual-goods.enabled=false` 关闭
 
 还演示了 4.1 的绑定用法：
 
@@ -90,7 +101,7 @@ easy-extension-sample/
 </details>
 
 <details>
-<summary>3 个业务</summary>
+<summary>4 个业务</summary>
 
 业务用 `bizCode` 认领请求，并决定挂载哪些能力以及它们的优先级：
 
@@ -99,6 +110,7 @@ easy-extension-sample/
 | RetailBusiness（标准零售）  | 包邮 → 7天退货 → VIP优惠 → Self                | 标准电商流程                 |
 | FreshBusiness（生鲜电商）   | 包邮 → 急速达 → Self                         | 冷链运费(跨省加价)、2h退货窗口      |
 | DigitalBusiness（数码3C） | 7天退货 → 分期 → VIP → 包邮 → Self             | 15天延保、新用户人工审核、专票/电子发票  |
+| VirtualGoodsBusiness（虚拟商品） | VIP优惠 → Self                            | 没有物流、短信发送卡密、不支持退货      |
 
 </details>
 
@@ -110,7 +122,7 @@ easy-extension-sample/
 
 | 参数            | 默认值        | 说明                                  |
 |---------------|------------|-------------------------------------|
-| bizCode       | retail     | 业务标识: retail / fresh / digital       |
+| bizCode       | retail     | 业务标识: retail / fresh / digital / virtual       |
 | memberLevel   | NORMAL     | 会员等级: NORMAL / VIP / SVIP            |
 | amount        | 397.00     | 订单金额                                |
 | itemCount     | 3          | 商品件数（演示订单按 2 + 1 拆到两个 SKU 上）         |
@@ -137,9 +149,9 @@ curl -X POST "http://127.0.0.1:8080/api/order/checkout?bizCode=digital&categorie
 
 </details>
 
-### 3. 非 SpringBoot 场景 — [none-spring-boot-sample](/none-spring-boot-sample/README.md)
+### 4. 非 SpringBoot 场景 — [none-spring-boot-sample](/none-spring-boot-sample/README.md)
 
-纯 Java 接入方式，无需 Spring 容器，用 `ExtensionContext.builder()` 注册扩展点、默认实现、能力和业务。
+纯 Java 接入方式，无需 Spring 容器，用 `ExtensionContext.builder()` 注册扩展点、默认实现、能力和业务。嵌套绑定、换线程、排查等写法见 `BindingTest`。
 
 ## 快速开始
 
@@ -156,15 +168,27 @@ curl -X POST "http://127.0.0.1:8080/api/order/checkout?bizCode=digital&categorie
 git clone https://github.com/xiaoshicae/easy-extension-sample.git
 cd easy-extension-sample
 
-# 编译安装（admin功能需要源码jar包）
-mvn clean install
-
-# 运行简单场景
-cd spring-boot-sample-simple
-mvn spring-boot:run
+# 运行简单场景，在仓库根目录执行
+mvn -pl spring-boot-sample-simple spring-boot:run
 
 # 访问示例接口
 curl "http://127.0.0.1:8080/api/process?name=biz-a::ability-x"
+```
+
+订单流程示例换成 `-pl spring-boot-sample-order`。电商示例由多个模块组成，要先把它们安装到本地仓库：
+
+```bash
+mvn install -DskipTests
+mvn -pl spring-boot-sample-ecommerce/ecommerce-web spring-boot:run
+```
+
+### 运行测试
+
+```bash
+mvn test
+
+# 换一个版本的框架，例如升级之前先验证
+mvn test -Deasy-extension-version=<版本号>
 ```
 
 ## Admin 管理后台

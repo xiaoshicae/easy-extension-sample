@@ -7,7 +7,7 @@ import io.github.xiaoshicae.extension.core.interfaces.Matcher;
 /**
  * 业务B
  * 实现了扩展点1和扩展点3
- * 需要@Business注解，以便包扫描能识别到；code表示能力的唯一id
+ * 需要@Business注解，以便包扫描能识别到；code表示业务的唯一id
  * 业务B没有挂载任何能力
  */
 @Business(code = "app.business.b")

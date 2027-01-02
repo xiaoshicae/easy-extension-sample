@@ -56,6 +56,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * | bizCode=digital&needInvoice=true&invoiceTarget=... | 数码3C  | 七天无理由       | 企业专票 / 个人电子发票         |
  * | notify-async: bizCode=fresh&urgent=true            | 生鲜电商 | 急速达          | @Async 线程沿用请求的业务绑定   |
  * | context.callWith(fresh)                            | 生鲜电商 | 无             | 非 HTTP 入口绑定业务           |
+ * | bizCode=virtual&memberLevel=VIP                    | 虚拟商品 | VIP券          | 业务来自独立的 jar，由自带的自动配置接入 |
  * | bizCode=unknown&memberLevel=SVIP&amount=699        | 无      | 无             | allow-unknown-business，全默认 |
  */
 @SpringBootTest(classes = Application.class)
@@ -166,7 +167,7 @@ public class EcommerceApplicationTest {
 
     /**
      * Case9: 生鲜电商 + 加急 — 急速达能力按"加急+省份+件数"命中
-     * 预期: 多渠道通知 (SMS, PUSH, WECHAT_MSG), 加急配送费 ¥8 覆盖冷链运费
+     * 预期: 多渠道通知 (SMS, PUSH, WECHAT_MSG), 加急配送费 ¥12 覆盖冷链运费
      */
     @Test
     public void testFreshWithRapidDelivery() throws Exception {
@@ -305,11 +306,21 @@ public class EcommerceApplicationTest {
     }
 
     /**
+     * Case23: 虚拟商品 — 业务来自独立的 jar，包名不在平台的扫描范围里，由 jar 自带的自动配置接入
+     * 预期: 没有物流，卡密短信发送，不支持退货；同样可以挂载平台的 VIP 优惠券能力
+     */
+    @Test
+    public void testVirtualGoodsFromASeparateJar() throws Exception {
+        checkout("?bizCode=virtual", "运费: +¥0\n", "通知渠道: [SMS]", "退货窗口: 不支持", "促销优惠: -¥0");
+        checkout("?bizCode=virtual&memberLevel=VIP", "促销优惠: -¥20.00");
+    }
+
+    /**
      * 件数为 0: 每个业务都应拒绝
      */
     @Test
     public void testEmptyOrderRejectedByEveryBusiness() throws Exception {
-        for (String bizCode : new String[]{"retail", "fresh", "digital"}) {
+        for (String bizCode : new String[]{"retail", "fresh", "digital", "virtual"}) {
             checkout("?bizCode=" + bizCode + "&itemCount=0", "订单校验失败: 订单商品不能为空");
         }
     }
