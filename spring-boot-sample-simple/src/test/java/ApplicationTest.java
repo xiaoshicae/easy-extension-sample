@@ -21,7 +21,7 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
  * <pre>
  * |扩展点实现       | 生效条件          |Ext1|Ext2|Ext3|
  * |---------------|------------------|----|----|----|
- * |{@link AbilityX}      |name包含"ability-x"| ✅ | ❌ | ❌ |
+ * |{@link AbilityX}      |name包含"ability-x"| ❌ | ✅ | ❌ |
  * |{@link BusinessA}     |name包含"biz-a"    | ✅ | ❌ | ❌ |
  * |{@link BusinessB}     |name包含"biz-b"    | ✅ | ❌ | ✅ |
  * |{@link BusinessC}     |name包含"biz-c"    | ❌ | ❌ | ❌ |
@@ -83,7 +83,7 @@ public class ApplicationTest {
      * <p>URL: http://localhost:8080/api/process?name=biz-b
      *
      * <p> 命中了业务B,业务B实现了扩展点1和3
-     * <p> {@link Ext1}的BusinessB实现 {@link BusinessB#doSomething1()}: "Default doSomething1"
+     * <p> {@link Ext1}的BusinessB实现 {@link BusinessB#doSomething1()}: "BusinessB doSomething1"
      * <p> {@link Ext2}的默认实现 {@link ExtDefaultImpl#doSomething2()}: "Default doSomething2"
      * <p> {@link Ext3}的业务B实现 {@link BusinessB#doSomething3()}:     "BusinessB doSomething3"
      * <p> {@link Ext3}的默认实现 {@link ExtDefaultImpl#doSomething3()}: "Default doSomething3"

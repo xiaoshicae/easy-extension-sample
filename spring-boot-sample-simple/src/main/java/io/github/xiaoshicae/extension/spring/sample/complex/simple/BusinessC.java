@@ -7,7 +7,7 @@ import io.github.xiaoshicae.extension.core.interfaces.Matcher;
 /**
  * 业务C
  * 需要@Business注解，以便包扫描能识别到
- * 业务C没有挂载任何能力，也没有实现任何扩展点，因此所哟扩展点均用系统默认实现
+ * 业务C没有挂载任何能力，也没有实现任何扩展点，因此所有扩展点均用系统默认实现
  */
 @Business(code = "app.business.c")
 public class BusinessC implements Matcher<MyParam> {
