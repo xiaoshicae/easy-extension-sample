@@ -186,7 +186,7 @@ easy-extension:
 <dependency>
     <groupId>io.github.xiaoshicae</groupId>
     <artifactId>easy-extension-admin-spring-boot-starter</artifactId>
-    <version>5.2.0</version>
+    <version>5.3.0</version>
 </dependency>
 ```
 
@@ -207,7 +207,7 @@ IntelliJ IDEA 插件 [Easy Extension](https://plugins.jetbrains.com/plugin/34908
 
 | 组件             | 版本    |
 |----------------|-------|
-| Easy Extension | 5.2.0 |
+| Easy Extension | 5.3.0 |
 | Spring Boot    | 4.0.5 |
 | Java           | 21    |
 
@@ -223,4 +223,4 @@ IntelliJ IDEA 插件 [Easy Extension](https://plugins.jetbrains.com/plugin/34908
 
 本项目遵循 [Easy Extension](https://github.com/xiaoshicae/easy-extension) 主项目的开源协议。
 
-<sub>README.md · 对应 easy-extension 5.2.0 · 2026 年 12 月</sub>
+<sub>README.md · 对应 easy-extension 5.3.0 · 2027 年 1 月</sub>
