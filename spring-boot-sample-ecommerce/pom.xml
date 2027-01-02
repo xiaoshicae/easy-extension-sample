@@ -19,6 +19,7 @@
         <module>business-retail</module>
         <module>business-fresh</module>
         <module>business-digital</module>
+        <module>business-virtual-goods</module>
         <module>ecommerce-web</module>
     </modules>
 
@@ -65,6 +66,11 @@
             <dependency>
                 <groupId>io.github.xiaoshicae</groupId>
                 <artifactId>business-digital</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.xiaoshicae</groupId>
+                <artifactId>business-virtual-goods</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

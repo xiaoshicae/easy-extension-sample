@@ -30,6 +30,11 @@
             <groupId>io.github.xiaoshicae</groupId>
             <artifactId>business-digital</artifactId>
         </dependency>
+        <!-- 自带自动配置的业务: 加上依赖就接入，不在 @ExtensionScan 的范围里 -->
+        <dependency>
+            <groupId>io.github.xiaoshicae</groupId>
+            <artifactId>business-virtual-goods</artifactId>
+        </dependency>
         <!-- Spring Boot -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

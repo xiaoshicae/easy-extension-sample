@@ -1,4 +1,5 @@
 easy-extension:
+  # 演示非严格模式: 没有业务匹配时使用默认实现。默认是 false，会报错，实际项目建议保持默认
   allow-unknown-business: true
   # 不绑定业务身份的请求路径(Ant 风格)，admin 后台不需要业务身份
   session-exclude-path-patterns:
