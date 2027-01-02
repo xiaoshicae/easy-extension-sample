@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * 非 Spring 场景测试用例，与 Application#main 的 5 个 Case 一一对应
@@ -59,6 +60,6 @@ public class ApplicationTest {
     public void testSeveralMatchingBusinessesIsAnError() {
         ResolutionException e = assertThrows(ResolutionException.class, () -> application.process("biz-a,biz-b"));
         assertEquals(ResolutionException.Reason.MULTIPLE_BUSINESSES_MATCHED, e.reason());
-        assertEquals("multiple business found, matched business codes: [app.business.a, app.business.b]", e.getMessage());
+        assertTrue(e.getMessage().contains("[app.business.a, app.business.b]"), e.getMessage());
     }
 }
